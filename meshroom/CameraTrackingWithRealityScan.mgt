@@ -376,101 +376,6 @@
                 }
             }
         },
-        "ConvertSfMFormat": {
-            "2.0": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "fileExt": {
-                        "type": "ChoiceParam",
-                        "value": "usda",
-                        "values": [
-                            "abc",
-                            "usda",
-                            "sfm",
-                            "json",
-                            "ply",
-                            "baf"
-                        ]
-                    },
-                    "describerTypes": {
-                        "type": "ChoiceParam",
-                        "value": [
-                            "dspsift"
-                        ],
-                        "values": [
-                            "sift",
-                            "sift_float",
-                            "sift_upright",
-                            "dspsift",
-                            "akaze",
-                            "akaze_liop",
-                            "akaze_mldb",
-                            "cctag3",
-                            "cctag4",
-                            "sift_ocv",
-                            "akaze_ocv",
-                            "tag16h5",
-                            "survey",
-                            "roma",
-                            "unknown"
-                        ],
-                        "exclusive": false
-                    },
-                    "imageWhiteList": {
-                        "type": "ListAttribute",
-                        "elementDesc": {
-                            "type": "File",
-                            "value": ""
-                        }
-                    },
-                    "views": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "intrinsics": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "extrinsics": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "structure": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "observations": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "surveys": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "output": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/sfm.{fileExtValue}"
-                    }
-                }
-            }
-        },
         "CopyFiles": {
             "1.3": {
                 "inputs": {
@@ -499,418 +404,6 @@
                     }
                 },
                 "outputs": {}
-            }
-        },
-        "DepthMap": {
-            "5.1": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "imagesFolder": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "downscale": {
-                        "type": "ChoiceParam",
-                        "value": 2,
-                        "values": [
-                            1,
-                            2,
-                            4,
-                            8,
-                            16
-                        ]
-                    },
-                    "minViewAngle": {
-                        "type": "FloatParam",
-                        "value": 2.0
-                    },
-                    "maxViewAngle": {
-                        "type": "FloatParam",
-                        "value": 70.0
-                    },
-                    "tiling": {
-                        "type": "GroupAttribute",
-                        "name": "tiling",
-                        "items": {
-                            "tileBufferWidth": {
-                                "type": "IntParam",
-                                "value": 1024
-                            },
-                            "tileBufferHeight": {
-                                "type": "IntParam",
-                                "value": 1024
-                            },
-                            "tilePadding": {
-                                "type": "IntParam",
-                                "value": 64
-                            },
-                            "autoAdjustSmallImage": {
-                                "type": "BoolParam",
-                                "value": true
-                            }
-                        }
-                    },
-                    "chooseTCamsPerTile": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "maxTCams": {
-                        "type": "IntParam",
-                        "value": 10
-                    },
-                    "sgm": {
-                        "type": "GroupAttribute",
-                        "name": "sgm",
-                        "items": {
-                            "sgmScale": {
-                                "type": "IntParam",
-                                "value": 2
-                            },
-                            "sgmStepXY": {
-                                "type": "IntParam",
-                                "value": 2
-                            },
-                            "sgmStepZ": {
-                                "type": "IntParam",
-                                "value": -1
-                            },
-                            "sgmMaxTCamsPerTile": {
-                                "type": "IntParam",
-                                "value": 4
-                            },
-                            "sgmWSH": {
-                                "type": "IntParam",
-                                "value": 4
-                            },
-                            "sgmUseSfmSeeds": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "sgmSeedsRangeInflate": {
-                                "type": "FloatParam",
-                                "value": 0.2
-                            },
-                            "sgmDepthThicknessInflate": {
-                                "type": "FloatParam",
-                                "value": 0.0
-                            },
-                            "sgmMaxSimilarity": {
-                                "type": "FloatParam",
-                                "value": 1.0
-                            },
-                            "sgmGammaC": {
-                                "type": "FloatParam",
-                                "value": 5.5
-                            },
-                            "sgmGammaP": {
-                                "type": "FloatParam",
-                                "value": 8.0
-                            },
-                            "sgmP1": {
-                                "type": "FloatParam",
-                                "value": 10.0
-                            },
-                            "sgmP2Weighting": {
-                                "type": "FloatParam",
-                                "value": 100.0
-                            },
-                            "sgmMaxDepths": {
-                                "type": "IntParam",
-                                "value": 1500
-                            },
-                            "sgmDepthListPerTile": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "sgmUseConsistentScale": {
-                                "type": "BoolParam",
-                                "value": false
-                            }
-                        }
-                    },
-                    "refine": {
-                        "type": "GroupAttribute",
-                        "name": "refine",
-                        "items": {
-                            "refineEnabled": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "refineScale": {
-                                "type": "IntParam",
-                                "value": 1
-                            },
-                            "refineStepXY": {
-                                "type": "IntParam",
-                                "value": 1
-                            },
-                            "refineMaxTCamsPerTile": {
-                                "type": "IntParam",
-                                "value": 4
-                            },
-                            "refineSubsampling": {
-                                "type": "IntParam",
-                                "value": 10
-                            },
-                            "refineHalfNbDepths": {
-                                "type": "IntParam",
-                                "value": 15
-                            },
-                            "refineWSH": {
-                                "type": "IntParam",
-                                "value": 3
-                            },
-                            "refineSigma": {
-                                "type": "FloatParam",
-                                "value": 15.0
-                            },
-                            "refineGammaC": {
-                                "type": "FloatParam",
-                                "value": 15.5
-                            },
-                            "refineGammaP": {
-                                "type": "FloatParam",
-                                "value": 8.0
-                            },
-                            "refineInterpolateMiddleDepth": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "refineUseConsistentScale": {
-                                "type": "BoolParam",
-                                "value": false
-                            }
-                        }
-                    },
-                    "colorOptimization": {
-                        "type": "GroupAttribute",
-                        "name": "colorOptimization",
-                        "items": {
-                            "colorOptimizationEnabled": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "colorOptimizationNbIterations": {
-                                "type": "IntParam",
-                                "value": 100
-                            }
-                        }
-                    },
-                    "customPatchPattern": {
-                        "type": "GroupAttribute",
-                        "name": "customPatchPattern",
-                        "items": {
-                            "sgmUseCustomPatchPattern": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "refineUseCustomPatchPattern": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "customPatchPatternSubparts": {
-                                "type": "ListAttribute",
-                                "elementDesc": {
-                                    "type": "GroupAttribute",
-                                    "name": "customPatchPatternSubpart",
-                                    "items": {
-                                        "customPatchPatternSubpartType": {
-                                            "type": "ChoiceParam",
-                                            "value": "full",
-                                            "values": [
-                                                "full",
-                                                "circle"
-                                            ]
-                                        },
-                                        "customPatchPatternSubpartRadius": {
-                                            "type": "FloatParam",
-                                            "value": 2.5
-                                        },
-                                        "customPatchPatternSubpartNbCoords": {
-                                            "type": "IntParam",
-                                            "value": 12
-                                        },
-                                        "customPatchPatternSubpartLevel": {
-                                            "type": "IntParam",
-                                            "value": 0
-                                        },
-                                        "customPatchPatternSubpartWeight": {
-                                            "type": "FloatParam",
-                                            "value": 1.0
-                                        }
-                                    }
-                                }
-                            },
-                            "customPatchPatternGroupSubpartsPerLevel": {
-                                "type": "BoolParam",
-                                "value": false
-                            }
-                        }
-                    },
-                    "intermediateResults": {
-                        "type": "GroupAttribute",
-                        "name": "intermediateResults",
-                        "items": {
-                            "exportIntermediateDepthSimMaps": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "exportIntermediateNormalMaps": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "exportIntermediateVolumes": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "exportIntermediateCrossVolumes": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "exportIntermediateTopographicCutVolumes": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "exportIntermediateVolume9pCsv": {
-                                "type": "BoolParam",
-                                "value": false
-                            },
-                            "exportTilePattern": {
-                                "type": "BoolParam",
-                                "value": false
-                            }
-                        }
-                    },
-                    "nbGPUs": {
-                        "type": "IntParam",
-                        "value": 0
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "output": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}"
-                    },
-                    "depth": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_depthMap.exr"
-                    },
-                    "sim": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_simMap.exr"
-                    },
-                    "tilePattern": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_tilePattern.obj"
-                    },
-                    "depthSgm": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_depthMap_sgm.exr"
-                    },
-                    "depthSgmUpscaled": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_depthMap_sgmUpscaled.exr"
-                    },
-                    "depthRefined": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_depthMap_refinedFused.exr"
-                    }
-                }
-            }
-        },
-        "DepthMapFilter": {
-            "4.0": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "depthMapsFolder": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "minViewAngle": {
-                        "type": "FloatParam",
-                        "value": 2.0
-                    },
-                    "maxViewAngle": {
-                        "type": "FloatParam",
-                        "value": 70.0
-                    },
-                    "nNearestCams": {
-                        "type": "IntParam",
-                        "value": 10
-                    },
-                    "minNumOfConsistentCams": {
-                        "type": "IntParam",
-                        "value": 3
-                    },
-                    "minNumOfConsistentCamsWithLowSimilarity": {
-                        "type": "IntParam",
-                        "value": 4
-                    },
-                    "pixToleranceFactor": {
-                        "type": "FloatParam",
-                        "value": 2.0
-                    },
-                    "pixSizeBall": {
-                        "type": "IntParam",
-                        "value": 0
-                    },
-                    "pixSizeBallWithLowSimilarity": {
-                        "type": "IntParam",
-                        "value": 0
-                    },
-                    "computeNormalMaps": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "output": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}"
-                    },
-                    "depth": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_depthMap.exr"
-                    },
-                    "sim": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_simMap.exr"
-                    },
-                    "normal": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/<VIEW_ID>_normalMap.exr"
-                    }
-                }
             }
         },
         "DistortionCalibration": {
@@ -1429,6 +922,170 @@
                     "exportDebugFiles": {
                         "type": "BoolParam",
                         "value": false
+                    },
+                    "randomSeed": {
+                        "type": "IntParam",
+                        "value": 5489
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    }
+                }
+            }
+        },
+        "GeometricFilterApplying": {
+            "1.2": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "featuresFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "matchesFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "filters": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "describerTypes": {
+                        "type": "ChoiceParam",
+                        "value": [
+                            "dspsift"
+                        ],
+                        "values": [
+                            "sift",
+                            "sift_float",
+                            "sift_upright",
+                            "dspsift",
+                            "akaze",
+                            "akaze_liop",
+                            "akaze_mldb",
+                            "cctag3",
+                            "cctag4",
+                            "sift_ocv",
+                            "akaze_ocv",
+                            "tag16h5",
+                            "survey",
+                            "roma",
+                            "unknown"
+                        ],
+                        "exclusive": false
+                    },
+                    "maxMatches": {
+                        "type": "IntParam",
+                        "value": 0
+                    },
+                    "randomSeed": {
+                        "type": "IntParam",
+                        "value": 5489
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    }
+                }
+            }
+        },
+        "GeometricFilterEstimating": {
+            "1.2": {
+                "inputs": {
+                    "input": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "featuresFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "matchesFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "describerTypes": {
+                        "type": "ChoiceParam",
+                        "value": [
+                            "dspsift"
+                        ],
+                        "values": [
+                            "sift",
+                            "sift_float",
+                            "sift_upright",
+                            "dspsift",
+                            "akaze",
+                            "akaze_liop",
+                            "akaze_mldb",
+                            "cctag3",
+                            "cctag4",
+                            "sift_ocv",
+                            "akaze_ocv",
+                            "tag16h5",
+                            "survey",
+                            "roma",
+                            "unknown"
+                        ],
+                        "exclusive": false
+                    },
+                    "maxIteration": {
+                        "type": "IntParam",
+                        "value": 50000
+                    },
+                    "geometricError": {
+                        "type": "FloatParam",
+                        "value": 0.0
+                    },
+                    "minMatches": {
+                        "type": "IntParam",
+                        "value": 0
+                    },
+                    "maxMatches": {
+                        "type": "IntParam",
+                        "value": 0
                     },
                     "randomSeed": {
                         "type": "IntParam",
@@ -1989,32 +1646,51 @@
                 }
             }
         },
-        "MeshDecimate": {
-            "1.0": {
+        "LomaFeatureExtraction": {
+            "1.3": {
                 "inputs": {
-                    "input": {
+                    "inputSfMData": {
                         "type": "File",
                         "value": ""
                     },
-                    "simplificationFactor": {
-                        "type": "FloatParam",
-                        "value": 0.5
+                    "masksFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
                     },
-                    "nbVertices": {
+                    "masksExtension": {
+                        "type": "ChoiceParam",
+                        "value": "exr",
+                        "values": [
+                            "exr",
+                            "png",
+                            "jpg"
+                        ]
+                    },
+                    "model": {
+                        "type": "ChoiceParam",
+                        "value": "loma_B",
+                        "values": [
+                            "loma_B128",
+                            "loma_B",
+                            "loma_L",
+                            "loma_G",
+                            "loma_R"
+                        ]
+                    },
+                    "numKeypoints": {
                         "type": "IntParam",
-                        "value": 0
+                        "value": 2048
                     },
-                    "minVertices": {
+                    "detectorResolution": {
                         "type": "IntParam",
-                        "value": 0
+                        "value": 1024
                     },
-                    "maxVertices": {
+                    "nmsSize": {
                         "type": "IntParam",
-                        "value": 0
-                    },
-                    "flipNormals": {
-                        "type": "BoolParam",
-                        "value": false
+                        "value": 3
                     },
                     "verboseLevel": {
                         "type": "ChoiceParam",
@@ -2032,71 +1708,212 @@
                 "outputs": {
                     "output": {
                         "type": "File",
-                        "value": "{nodeCacheFolder}/mesh.obj"
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "describerTypes": {
+                        "type": "ChoiceParam",
+                        "value": [
+                            "roma"
+                        ],
+                        "values": [
+                            "sift",
+                            "sift_float",
+                            "sift_upright",
+                            "dspsift",
+                            "akaze",
+                            "akaze_liop",
+                            "akaze_mldb",
+                            "cctag3",
+                            "cctag4",
+                            "sift_ocv",
+                            "akaze_ocv",
+                            "tag16h5",
+                            "survey",
+                            "roma",
+                            "unknown"
+                        ],
+                        "exclusive": false
                     }
                 }
             }
         },
-        "MeshFiltering": {
-            "3.0": {
+        "LomaFeatureMatching": {
+            "2.0": {
                 "inputs": {
-                    "inputMesh": {
+                    "inputSfMData": {
                         "type": "File",
                         "value": ""
                     },
-                    "outputMeshFileType": {
-                        "type": "ChoiceParam",
-                        "value": "obj",
-                        "values": [
-                            "gltf",
-                            "obj",
-                            "fbx",
-                            "stl"
-                        ]
+                    "featuresFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
                     },
-                    "keepLargestMeshOnly": {
-                        "type": "BoolParam",
-                        "value": false
+                    "imagePairsList": {
+                        "type": "File",
+                        "value": ""
                     },
-                    "smoothingSubset": {
-                        "type": "ChoiceParam",
-                        "value": "all",
-                        "values": [
-                            "all",
-                            "surface_boundaries",
-                            "surface_inner_part"
-                        ]
-                    },
-                    "smoothingBoundariesNeighbours": {
-                        "type": "IntParam",
-                        "value": 0
-                    },
-                    "smoothingIterations": {
-                        "type": "IntParam",
-                        "value": 5
-                    },
-                    "smoothingLambda": {
+                    "filterThreshold": {
                         "type": "FloatParam",
-                        "value": 1.0
+                        "value": 0.1
                     },
-                    "filteringSubset": {
+                    "verboseLevel": {
                         "type": "ChoiceParam",
-                        "value": "all",
+                        "value": "info",
                         "values": [
-                            "all",
-                            "surface_boundaries",
-                            "surface_inner_part"
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
                         ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
                     },
-                    "filteringIterations": {
+                    "describerTypes": {
+                        "type": "ChoiceParam",
+                        "value": [
+                            "roma"
+                        ],
+                        "values": [
+                            "sift",
+                            "sift_float",
+                            "sift_upright",
+                            "dspsift",
+                            "akaze",
+                            "akaze_liop",
+                            "akaze_mldb",
+                            "cctag3",
+                            "cctag4",
+                            "sift_ocv",
+                            "akaze_ocv",
+                            "tag16h5",
+                            "survey",
+                            "roma",
+                            "unknown"
+                        ],
+                        "exclusive": false
+                    }
+                }
+            }
+        },
+        "LomaTracksCleaning": {
+            "1.0": {
+                "inputs": {
+                    "matchesFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    },
+                    "describerTypes": {
+                        "type": "ChoiceParam",
+                        "value": [
+                            "roma"
+                        ],
+                        "values": [
+                            "sift",
+                            "sift_float",
+                            "sift_upright",
+                            "dspsift",
+                            "akaze",
+                            "akaze_liop",
+                            "akaze_mldb",
+                            "cctag3",
+                            "cctag4",
+                            "sift_ocv",
+                            "akaze_ocv",
+                            "tag16h5",
+                            "survey",
+                            "roma",
+                            "unknown"
+                        ],
+                        "exclusive": false
+                    }
+                }
+            }
+        },
+        "MegalocImageDescripting": {
+            "1.0": {
+                "inputs": {
+                    "inputSfMData": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "imageSize": {
                         "type": "IntParam",
-                        "value": 1
+                        "value": 322
                     },
-                    "filterLargeTrianglesFactor": {
-                        "type": "FloatParam",
-                        "value": 60.0
+                    "verboseLevel": {
+                        "type": "ChoiceParam",
+                        "value": "info",
+                        "values": [
+                            "fatal",
+                            "error",
+                            "warning",
+                            "info",
+                            "debug",
+                            "trace"
+                        ]
+                    }
+                },
+                "outputs": {
+                    "output": {
+                        "type": "File",
+                        "value": "{nodeCacheFolder}"
+                    }
+                }
+            }
+        },
+        "MegalocImageMatching": {
+            "2.0": {
+                "inputs": {
+                    "inputSfMDataA": {
+                        "type": "File",
+                        "value": ""
                     },
-                    "filterTrianglesRatio": {
+                    "inputSfMDataB": {
+                        "type": "File",
+                        "value": ""
+                    },
+                    "featuresFolders": {
+                        "type": "ListAttribute",
+                        "elementDesc": {
+                            "type": "File",
+                            "value": ""
+                        }
+                    },
+                    "nbNeighbors": {
+                        "type": "IntParam",
+                        "value": 20
+                    },
+                    "minSimilarity": {
                         "type": "FloatParam",
                         "value": 0.0
                     },
@@ -2114,287 +1931,9 @@
                     }
                 },
                 "outputs": {
-                    "outputMesh": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/mesh.{outputMeshFileTypeValue}"
-                    }
-                }
-            }
-        },
-        "Meshing": {
-            "7.0": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "depthMapsFolder": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "outputMeshFileType": {
-                        "type": "ChoiceParam",
-                        "value": "obj",
-                        "values": [
-                            "gltf",
-                            "obj",
-                            "fbx",
-                            "stl"
-                        ]
-                    },
-                    "useBoundingBox": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "boundingBox": {
-                        "type": "GroupAttribute",
-                        "name": "boundingBox",
-                        "items": {
-                            "bboxTranslation": {
-                                "type": "GroupAttribute",
-                                "name": "bboxTranslation",
-                                "items": {
-                                    "x": {
-                                        "type": "FloatParam",
-                                        "value": 0.0
-                                    },
-                                    "y": {
-                                        "type": "FloatParam",
-                                        "value": 0.0
-                                    },
-                                    "z": {
-                                        "type": "FloatParam",
-                                        "value": 0.0
-                                    }
-                                }
-                            },
-                            "bboxRotation": {
-                                "type": "GroupAttribute",
-                                "name": "bboxRotation",
-                                "items": {
-                                    "x": {
-                                        "type": "FloatParam",
-                                        "value": 0.0
-                                    },
-                                    "y": {
-                                        "type": "FloatParam",
-                                        "value": 0.0
-                                    },
-                                    "z": {
-                                        "type": "FloatParam",
-                                        "value": 0.0
-                                    }
-                                }
-                            },
-                            "bboxScale": {
-                                "type": "GroupAttribute",
-                                "name": "bboxScale",
-                                "items": {
-                                    "x": {
-                                        "type": "FloatParam",
-                                        "value": 1.0
-                                    },
-                                    "y": {
-                                        "type": "FloatParam",
-                                        "value": 1.0
-                                    },
-                                    "z": {
-                                        "type": "FloatParam",
-                                        "value": 1.0
-                                    }
-                                }
-                            }
-                        }
-                    },
-                    "estimateSpaceFromSfM": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "estimateSpaceMinObservations": {
-                        "type": "IntParam",
-                        "value": 3
-                    },
-                    "estimateSpaceMinObservationAngle": {
-                        "type": "FloatParam",
-                        "value": 10.0
-                    },
-                    "maxInputPoints": {
-                        "type": "IntParam",
-                        "value": 50000000
-                    },
-                    "maxPoints": {
-                        "type": "IntParam",
-                        "value": 5000000
-                    },
-                    "maxPointsPerVoxel": {
-                        "type": "IntParam",
-                        "value": 1000000
-                    },
-                    "minStep": {
-                        "type": "IntParam",
-                        "value": 2
-                    },
-                    "partitioning": {
-                        "type": "ChoiceParam",
-                        "value": "singleBlock",
-                        "values": [
-                            "singleBlock",
-                            "auto"
-                        ]
-                    },
-                    "repartition": {
-                        "type": "ChoiceParam",
-                        "value": "multiResolution",
-                        "values": [
-                            "multiResolution",
-                            "regularGrid"
-                        ]
-                    },
-                    "angleFactor": {
-                        "type": "FloatParam",
-                        "value": 15.0
-                    },
-                    "simFactor": {
-                        "type": "FloatParam",
-                        "value": 15.0
-                    },
-                    "minVis": {
-                        "type": "IntParam",
-                        "value": 2
-                    },
-                    "pixSizeMarginInitCoef": {
-                        "type": "FloatParam",
-                        "value": 2.0
-                    },
-                    "pixSizeMarginFinalCoef": {
-                        "type": "FloatParam",
-                        "value": 4.0
-                    },
-                    "voteMarginFactor": {
-                        "type": "FloatParam",
-                        "value": 4.0
-                    },
-                    "contributeMarginFactor": {
-                        "type": "FloatParam",
-                        "value": 2.0
-                    },
-                    "simGaussianSizeInit": {
-                        "type": "FloatParam",
-                        "value": 10.0
-                    },
-                    "simGaussianSize": {
-                        "type": "FloatParam",
-                        "value": 10.0
-                    },
-                    "minAngleThreshold": {
-                        "type": "FloatParam",
-                        "value": 1.0
-                    },
-                    "refineFuse": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "helperPointsGridSize": {
-                        "type": "IntParam",
-                        "value": 10
-                    },
-                    "densify": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "densifyNbFront": {
-                        "type": "IntParam",
-                        "value": 1
-                    },
-                    "densifyNbBack": {
-                        "type": "IntParam",
-                        "value": 1
-                    },
-                    "densifyScale": {
-                        "type": "FloatParam",
-                        "value": 20.0
-                    },
-                    "nPixelSizeBehind": {
-                        "type": "FloatParam",
-                        "value": 4.0
-                    },
-                    "fullWeight": {
-                        "type": "FloatParam",
-                        "value": 1.0
-                    },
-                    "voteFilteringForWeaklySupportedSurfaces": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "addLandmarksToTheDensePointCloud": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "invertTetrahedronBasedOnNeighborsNbIterations": {
-                        "type": "IntParam",
-                        "value": 10
-                    },
-                    "minSolidAngleRatio": {
-                        "type": "FloatParam",
-                        "value": 0.2
-                    },
-                    "nbSolidAngleFilteringIterations": {
-                        "type": "IntParam",
-                        "value": 2
-                    },
-                    "colorizeOutput": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "addMaskHelperPoints": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "maskHelperPointsWeight": {
-                        "type": "FloatParam",
-                        "value": 1.0
-                    },
-                    "maskBorderSize": {
-                        "type": "IntParam",
-                        "value": 4
-                    },
-                    "maxNbConnectedHelperPoints": {
-                        "type": "IntParam",
-                        "value": 50
-                    },
-                    "saveRawDensePointCloud": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "exportDebugTetrahedralization": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "seed": {
-                        "type": "IntParam",
-                        "value": 0
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "outputMesh": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/mesh.{outputMeshFileTypeValue}"
-                    },
                     "output": {
                         "type": "File",
-                        "value": "{nodeCacheFolder}/densePointCloud.usda"
+                        "value": "{nodeCacheFolder}/imagePairs.txt"
                     }
                 }
             }
@@ -2533,34 +2072,6 @@
                     "frames": {
                         "type": "File",
                         "value": "{nodeCacheFolder}/<FILESTEM>_preview.jpg"
-                    }
-                }
-            }
-        },
-        "SfMColorizing": {
-            "1.0": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "output": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/sfmData.usda"
                     }
                 }
             }
@@ -2823,354 +2334,6 @@
                 }
             }
         },
-        "SfMTriangulating": {
-            "1.1": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "tracksFilename": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "minNumberOfObservationsForTriangulation": {
-                        "type": "IntParam",
-                        "value": 2
-                    },
-                    "minAngleForTriangulation": {
-                        "type": "FloatParam",
-                        "value": 3.0
-                    },
-                    "maxTriangulationError": {
-                        "type": "FloatParam",
-                        "value": 8.0
-                    },
-                    "randomSeed": {
-                        "type": "IntParam",
-                        "value": 5489
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "output": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/sfm.usda"
-                    }
-                }
-            }
-        },
-        "Texturing": {
-            "6.0": {
-                "inputs": {
-                    "input": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "imagesFolder": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "normalsFolder": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "inputMesh": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "inputRefMesh": {
-                        "type": "File",
-                        "value": ""
-                    },
-                    "textureSide": {
-                        "type": "ChoiceParam",
-                        "value": 8192,
-                        "values": [
-                            1024,
-                            2048,
-                            4096,
-                            8192,
-                            16384
-                        ]
-                    },
-                    "downscale": {
-                        "type": "ChoiceParam",
-                        "value": 2,
-                        "values": [
-                            1,
-                            2,
-                            4,
-                            8
-                        ]
-                    },
-                    "outputMeshFileType": {
-                        "type": "ChoiceParam",
-                        "value": "obj",
-                        "values": [
-                            "obj",
-                            "gltf",
-                            "fbx",
-                            "stl"
-                        ]
-                    },
-                    "colorMapping": {
-                        "type": "GroupAttribute",
-                        "name": "colorMapping",
-                        "items": {
-                            "enable": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "colorMappingFileType": {
-                                "type": "ChoiceParam",
-                                "value": "exr",
-                                "values": [
-                                    "exr",
-                                    "png",
-                                    "tiff",
-                                    "jpg"
-                                ]
-                            }
-                        }
-                    },
-                    "bumpMapping": {
-                        "type": "GroupAttribute",
-                        "name": "bumpMapping",
-                        "items": {
-                            "enable": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "bumpType": {
-                                "type": "ChoiceParam",
-                                "value": "Normal",
-                                "values": [
-                                    "Height",
-                                    "Normal"
-                                ]
-                            },
-                            "normalFileType": {
-                                "type": "ChoiceParam",
-                                "value": "exr",
-                                "values": [
-                                    "exr",
-                                    "png",
-                                    "tiff",
-                                    "jpg"
-                                ]
-                            },
-                            "heightFileType": {
-                                "type": "ChoiceParam",
-                                "value": "exr",
-                                "values": [
-                                    "exr"
-                                ]
-                            }
-                        }
-                    },
-                    "displacementMapping": {
-                        "type": "GroupAttribute",
-                        "name": "displacementMapping",
-                        "items": {
-                            "enable": {
-                                "type": "BoolParam",
-                                "value": true
-                            },
-                            "displacementMappingFileType": {
-                                "type": "ChoiceParam",
-                                "value": "exr",
-                                "values": [
-                                    "exr"
-                                ]
-                            }
-                        }
-                    },
-                    "unwrapMethod": {
-                        "type": "ChoiceParam",
-                        "value": "Basic",
-                        "values": [
-                            "Basic",
-                            "LSCM",
-                            "ABF"
-                        ]
-                    },
-                    "useUDIM": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "fillHoles": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "padding": {
-                        "type": "IntParam",
-                        "value": 5
-                    },
-                    "multiBandDownscale": {
-                        "type": "IntParam",
-                        "value": 4
-                    },
-                    "multiBandNbContrib": {
-                        "type": "GroupAttribute",
-                        "name": "multiBandNbContrib",
-                        "items": {
-                            "high": {
-                                "type": "IntParam",
-                                "value": 1
-                            },
-                            "midHigh": {
-                                "type": "IntParam",
-                                "value": 5
-                            },
-                            "midLow": {
-                                "type": "IntParam",
-                                "value": 10
-                            },
-                            "low": {
-                                "type": "IntParam",
-                                "value": 0
-                            }
-                        }
-                    },
-                    "useScore": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "bestScoreThreshold": {
-                        "type": "FloatParam",
-                        "value": 0.1
-                    },
-                    "angleHardThreshold": {
-                        "type": "FloatParam",
-                        "value": 90.0
-                    },
-                    "workingColorSpace": {
-                        "type": "ChoiceParam",
-                        "value": "sRGB",
-                        "values": [
-                            "AUTO",
-                            "sRGB",
-                            "rec709",
-                            "Linear",
-                            "ACES2065-1",
-                            "ACEScg",
-                            "Linear ARRI Wide Gamut 3",
-                            "ARRI LogC3 (EI800)",
-                            "Linear ARRI Wide Gamut 4",
-                            "ARRI LogC4",
-                            "Linear BMD WideGamut Gen5",
-                            "BMDFilm WideGamut Gen5",
-                            "CanonLog2 CinemaGamut D55",
-                            "CanonLog3 CinemaGamut D55",
-                            "Linear CinemaGamut D55",
-                            "Linear V-Gamut",
-                            "V-Log V-Gamut",
-                            "Linear REDWideGamutRGB",
-                            "Log3G10 REDWideGamutRGB",
-                            "Linear Venice S-Gamut3.Cine",
-                            "S-Log3 Venice S-Gamut3.Cine",
-                            "no_conversion"
-                        ]
-                    },
-                    "outputColorSpace": {
-                        "type": "ChoiceParam",
-                        "value": "AUTO",
-                        "values": [
-                            "AUTO",
-                            "sRGB",
-                            "rec709",
-                            "Linear",
-                            "ACES2065-1",
-                            "ACEScg",
-                            "Linear ARRI Wide Gamut 3",
-                            "ARRI LogC3 (EI800)",
-                            "Linear ARRI Wide Gamut 4",
-                            "ARRI LogC4",
-                            "Linear BMD WideGamut Gen5",
-                            "BMDFilm WideGamut Gen5",
-                            "CanonLog2 CinemaGamut D55",
-                            "CanonLog3 CinemaGamut D55",
-                            "Linear CinemaGamut D55",
-                            "Linear V-Gamut",
-                            "V-Log V-Gamut",
-                            "Linear REDWideGamutRGB",
-                            "Log3G10 REDWideGamutRGB",
-                            "Linear Venice S-Gamut3.Cine",
-                            "S-Log3 Venice S-Gamut3.Cine",
-                            "no_conversion"
-                        ]
-                    },
-                    "correctEV": {
-                        "type": "BoolParam",
-                        "value": true
-                    },
-                    "forceVisibleByAllVertices": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "flipNormals": {
-                        "type": "BoolParam",
-                        "value": false
-                    },
-                    "visibilityRemappingMethod": {
-                        "type": "ChoiceParam",
-                        "value": "PullPush",
-                        "values": [
-                            "Pull",
-                            "Push",
-                            "PullPush",
-                            "MeshItself"
-                        ]
-                    },
-                    "subdivisionTargetRatio": {
-                        "type": "FloatParam",
-                        "value": 0.8
-                    },
-                    "verboseLevel": {
-                        "type": "ChoiceParam",
-                        "value": "info",
-                        "values": [
-                            "fatal",
-                            "error",
-                            "warning",
-                            "info",
-                            "debug",
-                            "trace"
-                        ]
-                    }
-                },
-                "outputs": {
-                    "output": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}"
-                    },
-                    "outputMesh": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/texturedMesh.{outputMeshFileTypeValue}"
-                    },
-                    "outputMaterial": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/texturedMesh.mtl"
-                    },
-                    "outputTextures": {
-                        "type": "File",
-                        "value": "{nodeCacheFolder}/texture_*.exr"
-                    }
-                }
-            }
-        },
         "TracksBuilding": {
             "1.0": {
                 "inputs": {
@@ -3286,8 +2449,8 @@
             "nodeType": "ApplyCalibration",
             "version": "1.0",
             "position": [
-                173,
-                773
+                -419,
+                1607
             ],
             "inputs": {
                 "input": "{CameraInit_2.output}",
@@ -3297,24 +2460,139 @@
                 "color": "#575963"
             }
         },
-        "CameraInit_1": {
-            "nodeType": "CameraInit",
-            "version": "13.0",
+        "Backdrop_1": {
+            "nodeType": "Backdrop",
             "position": [
-                -702,
-                222
+                -1156,
+                1549
             ],
-            "inputs": {},
             "internalInputs": {
-                "color": "#384a55"
+                "label": "Shot inputs",
+                "nodeWidth": 253,
+                "nodeHeight": 303
+            }
+        },
+        "Backdrop_11": {
+            "nodeType": "Backdrop",
+            "position": [
+                3965,
+                957
+            ],
+            "internalInputs": {
+                "label": "Frames to neighboors",
+                "color": "#a8ad92",
+                "nodeWidth": 1427,
+                "nodeHeight": 324
+            }
+        },
+        "Backdrop_2": {
+            "nodeType": "Backdrop",
+            "position": [
+                -871,
+                1318
+            ],
+            "internalInputs": {
+                "label": "Lens grid calibration",
+                "nodeWidth": 661,
+                "nodeHeight": 200
+            }
+        },
+        "Backdrop_3": {
+            "nodeType": "Backdrop",
+            "position": [
+                102,
+                96
+            ],
+            "internalInputs": {
+                "label": "Images matching",
+                "color": "#a8ad92",
+                "nodeWidth": 1525,
+                "nodeHeight": 324
+            }
+        },
+        "Backdrop_4": {
+            "nodeType": "Backdrop",
+            "position": [
+                -833,
+                3
+            ],
+            "internalInputs": {
+                "label": "Photogrammetry",
+                "color": "#8e8e8e",
+                "nodeWidth": 2721,
+                "nodeHeight": 536
+            }
+        },
+        "Backdrop_5": {
+            "nodeType": "Backdrop",
+            "position": [
+                -190,
+                1563
+            ],
+            "internalInputs": {
+                "label": "Shot features description",
+                "color": "#c18eaa",
+                "nodeWidth": 201,
+                "nodeHeight": 386
+            }
+        },
+        "Backdrop_6": {
+            "nodeType": "Backdrop",
+            "position": [
+                -738,
+                79
+            ],
+            "internalInputs": {
+                "label": "Reference Inputs",
+                "nodeWidth": 429,
+                "nodeHeight": 374
+            }
+        },
+        "Backdrop_7": {
+            "nodeType": "Backdrop",
+            "position": [
+                -258,
+                79
+            ],
+            "internalInputs": {
+                "label": "Reference Images description",
+                "color": "#c18eaa",
+                "nodeWidth": 278,
+                "nodeHeight": 369
+            }
+        },
+        "Backdrop_8": {
+            "nodeType": "Backdrop",
+            "position": [
+                146,
+                1490
+            ],
+            "internalInputs": {
+                "label": "Shot KeyFrame to Keyframe matching",
+                "color": "#a8ad92",
+                "nodeWidth": 1722,
+                "nodeHeight": 343
+            }
+        },
+        "Backdrop_9": {
+            "nodeType": "Backdrop",
+            "position": [
+                1941,
+                741
+            ],
+            "internalInputs": {
+                "label": "Shot Keyframes to Photogrammetry matching",
+                "color": "#a8ad92",
+                "nodeWidth": 1504,
+                "nodeHeight": 318
             }
         },
         "CameraInit_2": {
             "nodeType": "CameraInit",
             "version": "13.0",
             "position": [
-                -27,
-                773
+                -1105,
+                1733
             ],
             "inputs": {
                 "isSequence": true
@@ -3328,8 +2606,8 @@
             "nodeType": "CameraInit",
             "version": "13.0",
             "position": [
-                -427,
-                613
+                -1108,
+                1607
             ],
             "inputs": {},
             "internalInputs": {
@@ -3341,148 +2619,86 @@
             "nodeType": "CheckerboardDetection",
             "version": "2.0",
             "position": [
-                -227,
-                613
+                -841,
+                1385
             ],
             "inputs": {
                 "input": "{CameraInit_3.output}",
                 "useNestedGrids": true,
+                "useAllSeeds": true,
                 "exportDebugImages": true
             },
             "internalInputs": {
                 "color": "#302e2e"
             }
         },
-        "ConvertSfMFormat_1": {
-            "nodeType": "ConvertSfMFormat",
-            "version": "2.0",
-            "position": [
-                4975,
-                944
-            ],
-            "inputs": {
-                "input": "{SfMTransfer_2.output}",
-                "fileExt": "sfm",
-                "describerTypes": "{TracksBuilding_3.describerTypes}",
-                "structure": false,
-                "observations": false
-            },
-            "internalInputs": {
-                "color": "#4c594c"
-            }
-        },
         "CopyFiles_1": {
             "nodeType": "CopyFiles",
             "version": "1.3",
             "position": [
-                5541,
-                628
+                6951,
+                1196
             ],
             "inputs": {
                 "inputFiles": [
-                    "{ScenePreview_1.output}",
-                    "{ExportDistortion_1.output}",
-                    "{Texturing_2.output}",
-                    "{ExportImages_2.output}",
-                    "{ExportAlembic_1.output}"
+                    "{ExportAlembic_1.output}",
+                    "{ExportDistortion_1.output}"
                 ]
-            }
-        },
-        "DepthMapFilter_2": {
-            "nodeType": "DepthMapFilter",
-            "version": "4.0",
-            "position": [
-                3238,
-                244
-            ],
-            "inputs": {
-                "input": "{DepthMap_2.input}",
-                "depthMapsFolder": "{DepthMap_2.output}"
-            },
-            "internalInputs": {
-                "color": "#384a55"
-            }
-        },
-        "DepthMap_2": {
-            "nodeType": "DepthMap",
-            "version": "5.1",
-            "position": [
-                3038,
-                244
-            ],
-            "inputs": {
-                "input": "{ExportImages_1.input}",
-                "imagesFolder": "{ExportImages_1.output}"
-            },
-            "internalInputs": {
-                "color": "#384a55"
             }
         },
         "DistortionCalibration_1": {
             "nodeType": "DistortionCalibration",
             "version": "6.1",
             "position": [
-                -27,
-                613
+                -631,
+                1385
             ],
             "inputs": {
                 "input": "{CheckerboardDetection_1.input}",
-                "checkerboards": "{CheckerboardDetection_1.output}"
+                "checkerboards": "{CheckerboardDetection_1.output}",
+                "undistortionModelName": "3declassicld"
             },
             "internalInputs": {
-                "color": "#302e2e"
+                "color": "#302e2e",
+                "flowInputs": [
+                    "{CheckerboardDetection_1.flowOutput}"
+                ]
             }
         },
         "ExportAlembic_1": {
             "nodeType": "ExportAlembic",
             "version": "1.0",
             "position": [
-                4695.0,
-                991.0
+                6700,
+                1284
             ],
             "inputs": {
-                "input": "{ExportImages_2.outputSfMData}"
-            },
-            "internalInputs": {
-                "color": "#80766f"
+                "input": "{SfMTransfer_2.output}"
             }
         },
         "ExportDistortion_1": {
             "nodeType": "ExportDistortion",
             "version": "2.0",
             "position": [
-                173,
-                613
+                -421,
+                1385
             ],
             "inputs": {
                 "input": "{DistortionCalibration_1.output}"
             },
             "internalInputs": {
-                "color": "#302e2e"
-            }
-        },
-        "ExportImages_1": {
-            "nodeType": "ExportImages",
-            "version": "1.1",
-            "position": [
-                2834.5,
-                247.0
-            ],
-            "inputs": {
-                "input": "{IntrinsicsTransforming_1.input}",
-                "target": "{IntrinsicsTransforming_1.output}",
-                "maskExtension": "exr"
-            },
-            "internalInputs": {
-                "color": "#384a55"
+                "color": "#302e2e",
+                "flowInputs": [
+                    "{DistortionCalibration_1.flowOutput}"
+                ]
             }
         },
         "ExportImages_2": {
             "nodeType": "ExportImages",
             "version": "1.1",
             "position": [
-                4489.0,
-                979.0
+                6494,
+                1089
             ],
             "inputs": {
                 "input": "{IntrinsicsTransforming_2.input}",
@@ -3497,8 +2713,8 @@
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                573,
-                973
+                -173,
+                1601
             ],
             "inputs": {
                 "input": "{ApplyCalibration_1.output}",
@@ -3513,81 +2729,74 @@
             "nodeType": "FeatureExtraction",
             "version": "1.3",
             "position": [
-                -227,
-                273
+                -202,
+                216
             ],
             "inputs": {
                 "input": "{SfMTransfer_1.output}"
             },
             "internalInputs": {
-                "color": "#384a55"
+                "color": "#384a55",
+                "flowInputs": [
+                    "{SfMTransfer_1.flowOutput}"
+                ]
             }
         },
         "FeatureMatching_1": {
             "nodeType": "FeatureMatching",
             "version": "2.2",
             "position": [
-                773,
-                773
+                599,
+                1558
             ],
             "inputs": {
                 "input": "{ImageMatching_1.input}",
-                "featuresFolders": "{ImageMatching_1.featuresFolders}",
+                "featuresFolders": [
+                    "{FeatureExtraction_1.output}"
+                ],
                 "imagePairsList": "{ImageMatching_1.output}",
-                "describerTypes": "{FeatureExtraction_1.describerTypes}"
+                "geometricFilterType": "no_filtering"
             },
             "internalInputs": {
                 "label": "FeatureMatchingKeyframes",
                 "color": "#575963"
             }
         },
-        "FeatureMatching_2": {
-            "nodeType": "FeatureMatching",
-            "version": "2.2",
-            "position": [
-                3049,
-                1085
-            ],
-            "inputs": {
-                "input": "{ImageMatching_2.input}",
-                "featuresFolders": "{ImageMatching_2.featuresFolders}",
-                "imagePairsList": "{ImageMatching_2.output}"
-            },
-            "internalInputs": {
-                "label": "FeatureMatchingAllFrames",
-                "color": "#80766f"
-            }
-        },
         "FeatureMatching_3": {
             "nodeType": "FeatureMatching",
             "version": "2.2",
             "position": [
-                3049,
-                930
+                4199.0,
+                1028.0
             ],
             "inputs": {
                 "input": "{ImageMatchingMultiSfM_1.outputCombinedSfM}",
-                "featuresFolders": "{ImageMatchingMultiSfM_1.featuresFolders}",
-                "imagePairsList": "{ImageMatchingMultiSfM_1.output}",
-                "describerTypes": "{FeatureExtraction_1.describerTypes}"
+                "featuresFolders": [
+                    "{FeatureExtraction_1.output}",
+                    "{FeatureExtraction_2.output}"
+                ],
+                "imagePairsList": "{ImageMatchingMultiSfM_4.output}",
+                "geometricFilterType": "no_filtering"
             },
             "internalInputs": {
-                "label": "FeatureMatchingFramesToKeyframes",
-                "color": "#80766f"
+                "color": "#575963"
             }
         },
         "FeatureMatching_4": {
             "nodeType": "FeatureMatching",
             "version": "2.2",
             "position": [
-                173,
-                273
+                362,
+                156
             ],
             "inputs": {
-                "input": "{ImageMatching_3.input}",
-                "featuresFolders": "{ImageMatching_3.featuresFolders}",
-                "imagePairsList": "{ImageMatching_3.output}",
-                "describerTypes": "{FeatureExtraction_2.describerTypes}"
+                "input": "{FeatureExtraction_2.input}",
+                "featuresFolders": [
+                    "{FeatureExtraction_2.output}"
+                ],
+                "imagePairsList": "{MegalocImageMatching_1.output}",
+                "describerTypes": "{FeatureExtraction_2.describerTypes}",
+                "geometricFilterType": "no_filtering"
             },
             "internalInputs": {
                 "color": "#384a55"
@@ -3597,31 +2806,265 @@
             "nodeType": "FeatureMatching",
             "version": "2.2",
             "position": [
-                1800,
-                527
+                2229,
+                805
             ],
             "inputs": {
                 "input": "{ImageMatchingMultiSfM_2.outputCombinedSfM}",
-                "featuresFolders": "{ImageMatchingMultiSfM_2.featuresFolders}",
-                "imagePairsList": "{ImageMatchingMultiSfM_2.output}",
-                "describerTypes": "{FeatureExtraction_1.describerTypes}"
+                "featuresFolders": [
+                    "{FeatureExtraction_1.output}",
+                    "{FeatureExtraction_2.output}"
+                ],
+                "imagePairsList": "{MegalocImageMatching_2.output}",
+                "geometricFilterType": "no_filtering"
             },
             "internalInputs": {
                 "color": "#575963"
+            }
+        },
+        "GeometricFilterApplying_1": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                783,
+                156
+            ],
+            "inputs": {
+                "input": "{FeatureMatching_4.input}",
+                "featuresFolders": "{FeatureMatching_4.featuresFolders}",
+                "matchesFolders": [
+                    "{FeatureMatching_4.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_2.output}",
+                "describerTypes": "{FeatureMatching_4.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_2": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                778,
+                279
+            ],
+            "inputs": {
+                "input": "{LomaFeatureMatching_1.inputSfMData}",
+                "featuresFolders": "{LomaFeatureMatching_1.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaFeatureMatching_1.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_2.output}",
+                "describerTypes": "{LomaFeatureMatching_1.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_3": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                2637.5,
+                792.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterEstimating_3.input}",
+                "featuresFolders": "{FeatureMatching_5.featuresFolders}",
+                "matchesFolders": [
+                    "{FeatureMatching_5.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_3.output}",
+                "describerTypes": "{FeatureMatching_5.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_4": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                2635.5,
+                914.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterEstimating_3.input}",
+                "featuresFolders": "{LomaFeatureMatching_2.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaFeatureMatching_2.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_3.output}",
+                "describerTypes": "{LomaFeatureMatching_2.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_5": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                1007.25,
+                1546.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterEstimating_5.input}",
+                "featuresFolders": "{FeatureMatching_1.featuresFolders}",
+                "matchesFolders": [
+                    "{FeatureMatching_1.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_5.output}",
+                "describerTypes": "{FeatureMatching_1.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_6": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                1006,
+                1675
+            ],
+            "inputs": {
+                "input": "{GeometricFilterEstimating_5.input}",
+                "featuresFolders": "{LomaFeatureMatching_3.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaFeatureMatching_3.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_5.output}",
+                "describerTypes": "{LomaFeatureMatching_3.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_7": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                4603.5,
+                1028.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterEstimating_1.input}",
+                "featuresFolders": "{FeatureMatching_3.featuresFolders}",
+                "matchesFolders": [
+                    "{FeatureMatching_3.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_1.output}",
+                "describerTypes": "{FeatureMatching_3.describerTypes}"
+            }
+        },
+        "GeometricFilterApplying_8": {
+            "nodeType": "GeometricFilterApplying",
+            "version": "1.2",
+            "position": [
+                4601.5,
+                1150.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterEstimating_1.input}",
+                "featuresFolders": "{LomaFeatureMatching_4.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaFeatureMatching_4.output}"
+                ],
+                "filters": "{GeometricFilterEstimating_1.output}",
+                "describerTypes": "{LomaFeatureMatching_4.describerTypes}"
+            }
+        },
+        "GeometricFilterEstimating_1": {
+            "nodeType": "GeometricFilterEstimating",
+            "version": "1.2",
+            "position": [
+                4398.5,
+                1104.5
+            ],
+            "inputs": {
+                "input": "{FeatureMatching_3.input}",
+                "featuresFolders": [
+                    "{FeatureExtraction_2.output}",
+                    "{LomaFeatureExtraction_1.output}",
+                    "{FeatureExtraction_1.output}",
+                    "{LomaFeatureExtraction_2.output}"
+                ],
+                "matchesFolders": [
+                    "{FeatureMatching_3.output}",
+                    "{LomaFeatureMatching_4.output}"
+                ],
+                "describerTypes": [
+                    "dspsift",
+                    "roma"
+                ]
+            }
+        },
+        "GeometricFilterEstimating_2": {
+            "nodeType": "GeometricFilterEstimating",
+            "version": "1.2",
+            "position": [
+                579,
+                212
+            ],
+            "inputs": {
+                "input": "{FeatureMatching_4.input}",
+                "featuresFolders": [
+                    "{FeatureExtraction_2.output}",
+                    "{LomaFeatureExtraction_1.output}"
+                ],
+                "matchesFolders": [
+                    "{LomaFeatureMatching_1.output}",
+                    "{FeatureMatching_4.output}"
+                ],
+                "describerTypes": [
+                    "roma",
+                    "dspsift"
+                ]
+            }
+        },
+        "GeometricFilterEstimating_3": {
+            "nodeType": "GeometricFilterEstimating",
+            "version": "1.2",
+            "position": [
+                2428.5,
+                881.5
+            ],
+            "inputs": {
+                "input": "{FeatureMatching_5.input}",
+                "featuresFolders": [
+                    "{FeatureExtraction_1.output}",
+                    "{LomaFeatureExtraction_2.output}",
+                    "{FeatureExtraction_2.output}",
+                    "{LomaFeatureExtraction_1.output}"
+                ],
+                "matchesFolders": [
+                    "{FeatureMatching_5.output}",
+                    "{LomaFeatureMatching_2.output}"
+                ],
+                "describerTypes": [
+                    "dspsift",
+                    "roma"
+                ]
+            }
+        },
+        "GeometricFilterEstimating_5": {
+            "nodeType": "GeometricFilterEstimating",
+            "version": "1.2",
+            "position": [
+                799,
+                1628
+            ],
+            "inputs": {
+                "input": "{FeatureMatching_1.input}",
+                "featuresFolders": [
+                    "{FeatureExtraction_1.output}",
+                    "{LomaFeatureExtraction_2.output}"
+                ],
+                "matchesFolders": [
+                    "{FeatureMatching_1.output}",
+                    "{LomaFeatureMatching_3.output}"
+                ],
+                "describerTypes": [
+                    "dspsift",
+                    "roma"
+                ]
             }
         },
         "ImageMatchingMultiSfM_1": {
             "nodeType": "ImageMatchingMultiSfM",
             "version": "2.1",
             "position": [
-                2846,
-                912
+                3998,
+                1034
             ],
             "inputs": {
                 "input": "{ApplyCalibration_1.output}",
                 "inputB": "{SfMExpanding_2.output}",
-                "featuresFolders": "{TracksBuilding_2.featuresFolders}",
-                "method": "VocabularyTree",
+                "method": "Exhaustive",
                 "matchingMode": "a/b",
                 "nbMatches": 20
             },
@@ -3633,12 +3076,12 @@
             "nodeType": "ImageMatchingMultiSfM",
             "version": "2.1",
             "position": [
-                1604,
-                535
+                1984,
+                818
             ],
             "inputs": {
                 "input": "{KeyframeSelection_1.outputSfMDataKeyframes}",
-                "inputB": "{SfMColorizing_2.output}",
+                "inputB": "{SfMTransfer_1.output}",
                 "featuresFolders": [
                     "{FeatureExtraction_2.output}",
                     "{FeatureExtraction_1.output}"
@@ -3650,12 +3093,43 @@
                 "color": "#575963"
             }
         },
+        "ImageMatchingMultiSfM_3": {
+            "nodeType": "ImageMatchingMultiSfM",
+            "version": "2.1",
+            "position": [
+                3555.0,
+                728.0
+            ],
+            "inputs": {
+                "input": "{TracksBuilding_8.input}",
+                "inputB": "{SfMExpanding_1.output}",
+                "method": "Exhaustive"
+            }
+        },
+        "ImageMatchingMultiSfM_4": {
+            "nodeType": "ImageMatchingMultiSfM",
+            "version": "2.1",
+            "position": [
+                3998.0,
+                1153.0
+            ],
+            "inputs": {
+                "input": "{ApplyCalibration_1.output}",
+                "inputB": "{KeyframeSelection_1.outputSfMDataKeyframes}",
+                "method": "KeyframesWindow",
+                "matchingMode": "a/b",
+                "nbMatches": 20
+            },
+            "internalInputs": {
+                "color": "#80766f"
+            }
+        },
         "ImageMatching_1": {
             "nodeType": "ImageMatching",
             "version": "2.1",
             "position": [
-                573,
-                773
+                391,
+                1629
             ],
             "inputs": {
                 "input": "{KeyframeSelection_1.outputSfMDataKeyframes}",
@@ -3669,48 +3143,12 @@
                 "color": "#575963"
             }
         },
-        "ImageMatching_2": {
-            "nodeType": "ImageMatching",
-            "version": "2.1",
-            "position": [
-                2849,
-                1085
-            ],
-            "inputs": {
-                "input": "{ApplyCalibration_1.output}",
-                "featuresFolders": [
-                    "{FeatureExtraction_1.output}"
-                ],
-                "method": "Sequential",
-                "nbNeighbors": 20
-            },
-            "internalInputs": {
-                "color": "#80766f"
-            }
-        },
-        "ImageMatching_3": {
-            "nodeType": "ImageMatching",
-            "version": "2.1",
-            "position": [
-                -27,
-                273
-            ],
-            "inputs": {
-                "input": "{FeatureExtraction_2.input}",
-                "featuresFolders": [
-                    "{FeatureExtraction_2.output}"
-                ]
-            },
-            "internalInputs": {
-                "color": "#384a55"
-            }
-        },
         "ImageSegmentationSam3_1": {
             "nodeType": "ImageSegmentationSam3",
             "version": "2.0",
             "position": [
-                173.0,
-                973.0
+                -755.0,
+                1721.0
             ],
             "inputs": {
                 "input": "{CameraInit_2.output}",
@@ -3724,31 +3162,20 @@
             "nodeType": "InputFile",
             "version": "1.0",
             "position": [
-                584,
-                155
+                -696,
+                126
             ],
-            "inputs": {}
-        },
-        "IntrinsicsTransforming_1": {
-            "nodeType": "IntrinsicsTransforming",
-            "version": "1.1",
-            "position": [
-                2633.5,
-                247.0
-            ],
-            "inputs": {
-                "input": "{SfMColorizing_2.output}"
-            },
+            "inputs": {},
             "internalInputs": {
-                "color": "#384a55"
+                "label": "Lidar File"
             }
         },
         "IntrinsicsTransforming_2": {
             "nodeType": "IntrinsicsTransforming",
             "version": "1.1",
             "position": [
-                4289.0,
-                979.0
+                6284,
+                1089
             ],
             "inputs": {
                 "input": "{SfMTransfer_2.output}"
@@ -3761,8 +3188,8 @@
             "nodeType": "KeyframeSelection",
             "version": "5.1",
             "position": [
-                373,
-                773
+                187,
+                1629
             ],
             "inputs": {
                 "inputPaths": [
@@ -3776,48 +3203,202 @@
                 "color": "#575963"
             }
         },
-        "MeshDecimate_1": {
-            "nodeType": "MeshDecimate",
+        "LomaFeatureExtraction_1": {
+            "nodeType": "LomaFeatureExtraction",
+            "version": "1.3",
+            "position": [
+                -204,
+                329
+            ],
+            "inputs": {
+                "inputSfMData": "{SfMTransfer_1.output}",
+                "model": "loma_G",
+                "detectorResolution": 2048
+            }
+        },
+        "LomaFeatureExtraction_2": {
+            "nodeType": "LomaFeatureExtraction",
+            "version": "1.3",
+            "position": [
+                -171.0,
+                1721.0
+            ],
+            "inputs": {
+                "inputSfMData": "{ApplyCalibration_1.output}",
+                "masksFolders": [
+                    "{ImageSegmentationSam3_1.output}"
+                ],
+                "model": "loma_G",
+                "detectorResolution": 2048
+            }
+        },
+        "LomaFeatureMatching_1": {
+            "nodeType": "LomaFeatureMatching",
+            "version": "2.0",
+            "position": [
+                358,
+                279
+            ],
+            "inputs": {
+                "inputSfMData": "{LomaFeatureExtraction_1.inputSfMData}",
+                "featuresFolders": [
+                    "{LomaFeatureExtraction_1.output}"
+                ],
+                "imagePairsList": "{MegalocImageMatching_1.output}"
+            }
+        },
+        "LomaFeatureMatching_2": {
+            "nodeType": "LomaFeatureMatching",
+            "version": "2.0",
+            "position": [
+                2234,
+                925
+            ],
+            "inputs": {
+                "inputSfMData": "{ImageMatchingMultiSfM_2.outputCombinedSfM}",
+                "featuresFolders": [
+                    "{LomaFeatureExtraction_2.output}",
+                    "{LomaFeatureExtraction_1.output}"
+                ],
+                "imagePairsList": "{MegalocImageMatching_2.output}"
+            }
+        },
+        "LomaFeatureMatching_3": {
+            "nodeType": "LomaFeatureMatching",
+            "version": "2.0",
+            "position": [
+                596,
+                1675
+            ],
+            "inputs": {
+                "inputSfMData": "{ImageMatching_1.input}",
+                "featuresFolders": [
+                    "{LomaFeatureExtraction_2.output}"
+                ],
+                "imagePairsList": "{ImageMatching_1.output}"
+            }
+        },
+        "LomaFeatureMatching_4": {
+            "nodeType": "LomaFeatureMatching",
+            "version": "2.0",
+            "position": [
+                4204.0,
+                1148.0
+            ],
+            "inputs": {
+                "inputSfMData": "{ImageMatchingMultiSfM_1.outputCombinedSfM}",
+                "featuresFolders": [
+                    "{LomaFeatureExtraction_2.output}",
+                    "{LomaFeatureExtraction_1.output}"
+                ],
+                "imagePairsList": "{ImageMatchingMultiSfM_4.output}"
+            }
+        },
+        "LomaTracksCleaning_1": {
+            "nodeType": "LomaTracksCleaning",
             "version": "1.0",
             "position": [
-                4337,
-                797
+                987,
+                289
             ],
             "inputs": {
-                "input": "{MeshFiltering_2.outputMesh}",
-                "simplificationFactor": 0.05
-            },
-            "internalInputs": {
-                "color": "#4c594c"
+                "matchesFolders": [
+                    "{GeometricFilterApplying_2.output}"
+                ]
             }
         },
-        "MeshFiltering_2": {
-            "nodeType": "MeshFiltering",
-            "version": "3.0",
+        "LomaTracksCleaning_2": {
+            "nodeType": "LomaTracksCleaning",
+            "version": "1.0",
             "position": [
-                3638,
-                244
+                2826.5,
+                926.5
             ],
             "inputs": {
-                "inputMesh": "{Meshing_2.outputMesh}"
-            },
-            "internalInputs": {
-                "color": "#384a55"
+                "matchesFolders": [
+                    "{GeometricFilterApplying_4.output}"
+                ]
             }
         },
-        "Meshing_2": {
-            "nodeType": "Meshing",
-            "version": "7.0",
+        "LomaTracksCleaning_3": {
+            "nodeType": "LomaTracksCleaning",
+            "version": "1.0",
             "position": [
-                3438,
-                244
+                1214.25,
+                1678.5
             ],
             "inputs": {
-                "input": "{DepthMapFilter_2.input}",
-                "depthMapsFolder": "{DepthMapFilter_2.output}"
-            },
-            "internalInputs": {
-                "color": "#384a55"
+                "matchesFolders": [
+                    "{GeometricFilterApplying_6.output}"
+                ]
+            }
+        },
+        "LomaTracksCleaning_4": {
+            "nodeType": "LomaTracksCleaning",
+            "version": "1.0",
+            "position": [
+                4792.5,
+                1162.5
+            ],
+            "inputs": {
+                "matchesFolders": [
+                    "{GeometricFilterApplying_8.output}"
+                ]
+            }
+        },
+        "MegalocImageDescripting_1": {
+            "nodeType": "MegalocImageDescripting",
+            "version": "1.0",
+            "position": [
+                -204,
+                129
+            ],
+            "inputs": {
+                "inputSfMData": "{SfMTransfer_1.output}"
+            }
+        },
+        "MegalocImageDescripting_2": {
+            "nodeType": "MegalocImageDescripting",
+            "version": "1.0",
+            "position": [
+                -167.0,
+                1848.0
+            ],
+            "inputs": {
+                "inputSfMData": "{ApplyCalibration_1.output}"
+            }
+        },
+        "MegalocImageMatching_1": {
+            "nodeType": "MegalocImageMatching",
+            "version": "2.0",
+            "position": [
+                161,
+                229
+            ],
+            "inputs": {
+                "inputSfMDataA": "{SfMTransfer_1.output}",
+                "inputSfMDataB": "{SfMTransfer_1.output}",
+                "featuresFolders": [
+                    "{MegalocImageDescripting_1.output}"
+                ],
+                "nbNeighbors": 200
+            }
+        },
+        "MegalocImageMatching_2": {
+            "nodeType": "MegalocImageMatching",
+            "version": "2.0",
+            "position": [
+                1980,
+                933
+            ],
+            "inputs": {
+                "inputSfMDataA": "{ImageMatchingMultiSfM_2.input}",
+                "inputSfMDataB": "{ImageMatchingMultiSfM_2.inputB}",
+                "featuresFolders": [
+                    "{MegalocImageDescripting_1.output}",
+                    "{MegalocImageDescripting_2.output}"
+                ],
+                "nbNeighbors": 200
             }
         },
         "RealityScanToSfMData_1": {
@@ -3825,9 +3406,11 @@
             "version": "0.1",
             "position": [
                 -700,
-                371
+                361
             ],
             "inputs": {
+                "xmpFolder": "/s/prods/fnd/asset/environment/castle_stairway/common/ref/RctoMr/xmp3",
+                "imagesFolder": "/s/prods/fnd/asset/environment/castle_stairway/trk/image/wip/castle_stairway-trk-prep-nk-out-v001-aces_2065-exr",
                 "matchByFrameNumber": true
             },
             "internalInputs": {
@@ -3838,56 +3421,28 @@
             "nodeType": "ScenePreview",
             "version": "3.0",
             "position": [
-                5164,
-                923
+                6704,
+                1089
             ],
             "inputs": {
-                "cameras": "{ConvertSfMFormat_1.output}",
-                "model": "{MeshDecimate_1.output}",
+                "cameras": "{ExportImages_2.outputSfMData}",
+                "model": "{SfMExpanding_4.meshFilename}",
                 "masks": "{ImageSegmentationSam3_1.output}"
             },
             "internalInputs": {
                 "color": "#4c594c"
             }
         },
-        "SfMColorizing_1": {
-            "nodeType": "SfMColorizing",
-            "version": "1.0",
-            "position": [
-                3836,
-                905
-            ],
-            "inputs": {
-                "input": "{SfMExpanding_3.output}"
-            },
-            "internalInputs": {
-                "color": "#80766f"
-            }
-        },
-        "SfMColorizing_2": {
-            "nodeType": "SfMColorizing",
-            "version": "1.0",
-            "position": [
-                1020,
-                278
-            ],
-            "inputs": {
-                "input": "{SfMExpanding_1.output}"
-            },
-            "internalInputs": {
-                "color": "#384a55"
-            }
-        },
         "SfMExpanding_1": {
             "nodeType": "SfMExpanding",
             "version": "2.8",
             "position": [
-                788,
-                273
+                1679,
+                136
             ],
             "inputs": {
                 "input": "{TracksBuilding_1.input}",
-                "tracksFilename": "{TracksBuilding_1.output}",
+                "tracksFilename": "{TracksMerging_5.output}",
                 "meshFilename": "{InputFile_1.inputFile}"
             },
             "internalInputs": {
@@ -3899,13 +3454,13 @@
             "nodeType": "SfMExpanding",
             "version": "2.8",
             "position": [
-                2468,
-                668
+                3771,
+                821
             ],
             "inputs": {
-                "input": "{TracksBuilding_2.input}",
-                "tracksFilename": "{TracksMerging_2.output}",
-                "meshFilename": "{InputFile_1.inputFile}",
+                "input": "{ImageMatchingMultiSfM_3.outputCombinedSfM}",
+                "tracksFilename": "{TracksMerging_4.output}",
+                "meshFilename": "{SfMExpanding_1.meshFilename}",
                 "lockScenePreviouslyReconstructed": true,
                 "minAngleForTriangulation": 1.0,
                 "minAngleForLandmark": 0.5
@@ -3920,12 +3475,12 @@
             "nodeType": "SfMExpanding",
             "version": "2.8",
             "position": [
-                3641,
-                906
+                5654,
+                1089
             ],
             "inputs": {
-                "input": "{TracksBuilding_3.input}",
-                "tracksFilename": "{TracksMerging_1.output}",
+                "input": "{ImageMatchingMultiSfM_1.outputCombinedSfM}",
+                "tracksFilename": "{TracksMerging_3.output}",
                 "meshFilename": "{InputFile_1.inputFile}",
                 "nbFirstUnstableCameras": 0,
                 "maxImagesPerGroup": 0,
@@ -3940,15 +3495,59 @@
                 "color": "#80766f"
             }
         },
+        "SfMExpanding_4": {
+            "nodeType": "SfMExpanding",
+            "version": "2.8",
+            "position": [
+                5864,
+                1089
+            ],
+            "inputs": {
+                "input": "{SfMExpanding_3.output}",
+                "tracksFilename": "{SfMExpanding_3.tracksFilename}",
+                "meshFilename": "{SfMExpanding_3.meshFilename}",
+                "useLocalBA": false,
+                "useTemporalConstraint": true,
+                "nbFirstUnstableCameras": 0,
+                "maxImagesPerGroup": 0,
+                "bundleAdjustmentMaxOutliers": 5000000,
+                "minNumberOfObservationsForTriangulation": 3,
+                "minAngleForTriangulation": 1.0,
+                "minAngleForLandmark": 0.5
+            },
+            "internalInputs": {
+                "comment": "Estimate cameras parameters for the complete camera tracking sequence.",
+                "label": "SfMExpandingAll",
+                "color": "#80766f"
+            }
+        },
+        "SfMExpanding_5": {
+            "nodeType": "SfMExpanding",
+            "version": "2.8",
+            "position": [
+                1681,
+                299
+            ],
+            "inputs": {
+                "input": "{TracksBuilding_1.input}",
+                "tracksFilename": "{TracksMerging_5.output}",
+                "meshFilename": "{InputFile_1.inputFile}",
+                "lockAllIntrinsics": true
+            },
+            "internalInputs": {
+                "label": "SfMExpandingPhotog",
+                "color": "#384a55"
+            }
+        },
         "SfMTransfer_1": {
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                -428,
-                271
+                -492,
+                273
             ],
             "inputs": {
-                "input": "{CameraInit_1.output}",
+                "input": "{photog_1.output}",
                 "reference": "{RealityScanToSfMData_1.output}",
                 "method": "from_filepath",
                 "transferIntrinsics": false
@@ -3961,60 +3560,57 @@
             "nodeType": "SfMTransfer",
             "version": "2.2",
             "position": [
-                4076.0,
-                980.0
+                6074,
+                1089
             ],
             "inputs": {
                 "input": "{ApplyCalibration_1.output}",
-                "reference": "{SfMColorizing_1.output}"
+                "reference": "{SfMExpanding_4.output}"
             },
             "internalInputs": {
                 "label": "ShotWithPoses",
                 "color": "#80766f"
             }
         },
-        "SfMTriangulating_1": {
-            "nodeType": "SfMTriangulating",
-            "version": "1.1",
-            "position": [
-                575,
-                287
-            ],
-            "inputs": {
-                "input": "{TracksBuilding_1.input}",
-                "tracksFilename": "{TracksBuilding_1.output}"
-            }
-        },
-        "Texturing_2": {
-            "nodeType": "Texturing",
-            "version": "6.0",
-            "position": [
-                3838,
-                244
-            ],
-            "inputs": {
-                "input": "{Meshing_2.output}",
-                "imagesFolder": "{DepthMap_2.imagesFolder}",
-                "inputMesh": "{MeshFiltering_2.outputMesh}"
-            },
-            "internalInputs": {
-                "color": "#384a55"
-            }
-        },
         "TracksBuilding_1": {
             "nodeType": "TracksBuilding",
             "version": "1.0",
             "position": [
-                373,
-                273
+                1203,
+                156
             ],
             "inputs": {
                 "input": "{FeatureMatching_4.input}",
                 "featuresFolders": "{FeatureMatching_4.featuresFolders}",
                 "matchesFolders": [
-                    "{FeatureMatching_4.output}"
+                    "{FeatureMatching_4.output}",
+                    "{GeometricFilterApplying_1.output}"
                 ],
                 "describerTypes": "{FeatureMatching_4.describerTypes}"
+            },
+            "internalInputs": {
+                "label": "TracksSift",
+                "color": "#384a55",
+                "flowInputs": [
+                    "{FeatureMatching_4.flowOutput}"
+                ]
+            }
+        },
+        "TracksBuilding_10": {
+            "nodeType": "TracksBuilding",
+            "version": "1.0",
+            "position": [
+                1418.25,
+                1678.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterApplying_6.input}",
+                "featuresFolders": "{GeometricFilterApplying_6.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaTracksCleaning_3.output}"
+                ],
+                "describerTypes": "{GeometricFilterApplying_6.describerTypes}",
+                "filterTrackForks": true
             },
             "internalInputs": {
                 "color": "#384a55"
@@ -4024,77 +3620,214 @@
             "nodeType": "TracksBuilding",
             "version": "1.0",
             "position": [
-                2061,
-                706
+                1420.25,
+                1546.5
             ],
             "inputs": {
-                "input": "{FeatureMatching_5.input}",
-                "featuresFolders": "{FeatureMatching_5.featuresFolders}",
+                "input": "{GeometricFilterApplying_5.input}",
+                "featuresFolders": "{GeometricFilterApplying_5.featuresFolders}",
                 "matchesFolders": [
-                    "{FeatureMatching_1.output}",
-                    "{FeatureMatching_5.output}"
+                    "{GeometricFilterApplying_5.output}"
                 ],
-                "describerTypes": "{FeatureMatching_5.describerTypes}",
                 "filterTrackForks": true
             },
             "internalInputs": {
-                "color": "#575963"
+                "color": "#384a55"
             }
         },
-        "TracksBuilding_3": {
+        "TracksBuilding_4": {
             "nodeType": "TracksBuilding",
             "version": "1.0",
             "position": [
-                3249,
-                930
+                1198,
+                279
             ],
             "inputs": {
-                "input": "{FeatureMatching_3.input}",
-                "featuresFolders": "{FeatureMatching_3.featuresFolders}",
+                "input": "{GeometricFilterApplying_2.input}",
+                "featuresFolders": "{GeometricFilterApplying_2.featuresFolders}",
                 "matchesFolders": [
-                    "{FeatureMatching_3.output}",
-                    "{FeatureMatching_2.output}"
+                    "{LomaTracksCleaning_1.output}"
                 ],
-                "describerTypes": "{FeatureMatching_3.describerTypes}",
+                "describerTypes": "{GeometricFilterApplying_2.describerTypes}"
+            },
+            "internalInputs": {
+                "label": "TracksLoma",
+                "color": "#384a55"
+            }
+        },
+        "TracksBuilding_5": {
+            "nodeType": "TracksBuilding",
+            "version": "1.0",
+            "position": [
+                4984.5,
+                1019.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterApplying_7.input}",
+                "featuresFolders": "{GeometricFilterApplying_7.featuresFolders}",
+                "matchesFolders": [
+                    "{GeometricFilterApplying_7.output}"
+                ],
                 "minInputTrackLength": 5,
                 "filterTrackForks": true
             },
             "internalInputs": {
-                "color": "#80766f"
+                "color": "#384a55"
+            }
+        },
+        "TracksBuilding_6": {
+            "nodeType": "TracksBuilding",
+            "version": "1.0",
+            "position": [
+                4984.5,
+                1147.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterApplying_8.input}",
+                "featuresFolders": "{GeometricFilterApplying_8.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaTracksCleaning_4.output}"
+                ],
+                "describerTypes": "{GeometricFilterApplying_8.describerTypes}",
+                "minInputTrackLength": 5,
+                "filterTrackForks": true
+            },
+            "internalInputs": {
+                "color": "#384a55"
+            }
+        },
+        "TracksBuilding_8": {
+            "nodeType": "TracksBuilding",
+            "version": "1.0",
+            "position": [
+                3018.5,
+                783.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterApplying_3.input}",
+                "featuresFolders": "{GeometricFilterApplying_3.featuresFolders}",
+                "matchesFolders": [
+                    "{GeometricFilterApplying_3.output}"
+                ]
+            },
+            "internalInputs": {
+                "color": "#384a55"
+            }
+        },
+        "TracksBuilding_9": {
+            "nodeType": "TracksBuilding",
+            "version": "1.0",
+            "position": [
+                3018.5,
+                911.5
+            ],
+            "inputs": {
+                "input": "{GeometricFilterApplying_4.input}",
+                "featuresFolders": "{GeometricFilterApplying_4.featuresFolders}",
+                "matchesFolders": [
+                    "{LomaTracksCleaning_2.output}"
+                ],
+                "describerTypes": "{GeometricFilterApplying_4.describerTypes}"
+            },
+            "internalInputs": {
+                "color": "#384a55"
             }
         },
         "TracksMerging_1": {
             "nodeType": "TracksMerging",
             "version": "3.0",
             "position": [
-                3446,
-                875
+                5207.0,
+                1094.0
             ],
             "inputs": {
                 "inputs": [
-                    "{TracksBuilding_3.output}",
-                    "{SfMExpanding_2.tracksFilename}"
+                    "{TracksBuilding_5.output}",
+                    "{TracksBuilding_6.output}"
                 ]
-            },
-            "internalInputs": {
-                "color": "#80766f"
             }
         },
         "TracksMerging_2": {
             "nodeType": "TracksMerging",
             "version": "3.0",
             "position": [
-                2272,
-                689
+                1638.75,
+                1626.0
             ],
             "inputs": {
                 "inputs": [
                     "{TracksBuilding_2.output}",
-                    "{TracksBuilding_1.output}"
+                    "{TracksBuilding_10.output}"
                 ]
-            },
+            }
+        },
+        "TracksMerging_3": {
+            "nodeType": "TracksMerging",
+            "version": "3.0",
+            "position": [
+                5444,
+                1089
+            ],
+            "inputs": {
+                "inputs": [
+                    "{TracksMerging_1.output}",
+                    "{TracksMerging_4.output}"
+                ]
+            }
+        },
+        "TracksMerging_4": {
+            "nodeType": "TracksMerging",
+            "version": "3.0",
+            "position": [
+                3552,
+                846
+            ],
+            "inputs": {
+                "inputs": [
+                    "{TracksMerging_6.output}",
+                    "{TracksMerging_5.output}",
+                    "{TracksMerging_2.output}"
+                ]
+            }
+        },
+        "TracksMerging_5": {
+            "nodeType": "TracksMerging",
+            "version": "3.0",
+            "position": [
+                1406,
+                210
+            ],
+            "inputs": {
+                "inputs": [
+                    "{TracksBuilding_1.output}",
+                    "{TracksBuilding_4.output}"
+                ]
+            }
+        },
+        "TracksMerging_6": {
+            "nodeType": "TracksMerging",
+            "version": "3.0",
+            "position": [
+                3241.0,
+                858.0
+            ],
+            "inputs": {
+                "inputs": [
+                    "{TracksBuilding_8.output}",
+                    "{TracksBuilding_9.output}"
+                ]
+            }
+        },
+        "photog_1": {
+            "nodeType": "CameraInit",
+            "version": "13.0",
+            "position": [
+                -700,
+                222
+            ],
+            "inputs": {},
             "internalInputs": {
-                "color": "#575963"
+                "color": "#384a55"
             }
         }
     }
